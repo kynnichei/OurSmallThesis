@@ -1,4 +1,4 @@
-"""Atomic-claim decomposition (SVO triplets) — lifted verbatim from 2_Atomisation_patched.ipynb.
+"""Atomic-claim decomposition (subject - relation - object) — lifted verbatim from 2_Atomisation_patched.ipynb.
 
 This is the Rule-Based Dependency Parser stage: a scispaCy (en_core_sci_sm) pipeline
 breaks a free-text medical answer into atomic claims, one per drug pair / coordinated

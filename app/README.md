@@ -6,7 +6,7 @@ own), and the app:
 
 1. looks up the gold DDI-2013 sentence for the pair (the **premise**) and gives it to
    **Gemini** as a reference passage (simple RAG); Gemini writes a 4-sentence answer,
-2. decomposes the answer into **atomic SVO claims** (scispaCy dependency parser),
+2. decomposes the answer into **atomic claims** (subject – relation – object, scispaCy dependency parser),
 3. classifies each claim against the same premise with the fine-tuned
    `atomic_pubmedbert` NLI model (entailment / contradiction / neutral),
 4. rolls the per-claim verdicts into an **overall verdict + FActScore** (fraction of
@@ -22,7 +22,7 @@ You can also skip Gemini and paste any answer text to verify directly.
 | `app.py` | Gradio UI (the four thesis views) |
 | `gemini.py` | Gemini call — generates the medical answer to verify |
 | `pipeline.py` | `verify()` — atomise → NLI predict → aggregate |
-| `atomiser.py` | SVO decomposition, lifted verbatim from `2_Atomisation_patched.ipynb` |
+| `atomiser.py` | atomic-claim decomposition, lifted verbatim from `2_Atomisation_patched.ipynb` |
 | `premise_lookup.py` | drug pair → gold DDI-2013 premise; corpus drug list for the dropdowns |
 | `requirements.txt` | deployment dependencies |
 

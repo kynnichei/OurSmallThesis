@@ -1,7 +1,7 @@
 """Inference pipeline: atomic claims -> NLI prediction -> aggregate factuality.
 
 Chains the three deployment stages (the Gemini call is added separately in app.py):
-  1. atomiser.atomize_text   -> atomic SVO claims (hypotheses)
+  1. atomiser.atomize_text   -> atomic claims (subject - relation - object; the hypotheses)
   2. this module's predict   -> entailment / contradiction / neutral per claim
   3. aggregate               -> one verdict + a FActScore-style factuality score
 

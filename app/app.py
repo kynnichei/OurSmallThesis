@@ -4,7 +4,7 @@ Stage B (this file): the user picks two corpus drugs and pastes a medical answer
 (e.g. one an LLM wrote). The app decomposes it into atomic claims, classifies each
 against the gold DDI-2013 premise, and shows the four thesis views:
   - the premise (gold reference sentence)
-  - the SVO decomposition (Visualisasi Dekomposisi)
+  - the decomposition into atomic claims (Visualisasi Dekomposisi)
   - each atom with its entailment/contradiction/neutral label (Faktualitas Atomik)
   - the aggregate verdict + FActScore-style score (Faktualitas Keseluruhan)
 
@@ -116,7 +116,7 @@ def build():
         status = gr.Markdown()
         premise_box = gr.Textbox(label="Premise (gold DDI-2013 reference sentence)", interactive=False, lines=3)
 
-        gr.Markdown("### Decomposition into SVO triplets")
+        gr.Markdown("### Decomposition into atomic claims (subject – relation – object)")
         svo = gr.Dataframe(headers=["Subject", "Relation", "Object"], interactive=False, wrap=True)
 
         gr.Markdown("### Atomic factuality (per claim)")
