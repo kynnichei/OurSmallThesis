@@ -38,13 +38,19 @@ left untouched (scispaCy pins older numpy/scipy).
 
 ```powershell
 # from the repo root
+git lfs pull                                   # downloads the 418 MB model file
 py -3.12 -m venv .venv-app
 .\.venv-app\Scripts\python.exe -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
-.\.venv-app\Scripts\python.exe -m pip install transformers==5.15.0 scispacy==0.6.2 "gradio>=4.44" pandas==3.0.3 google-genai==2.3.0 python-dotenv==1.1.1
-.\.venv-app\Scripts\python.exe -m pip install https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_core_sci_sm-0.5.4.tar.gz
+.\.venv-app\Scripts\python.exe -m pip install -r app\requirements.txt
 
-# launch (serves http://127.0.0.1:7860)
+# create .env in the repo root with:  GEMINI_API_KEY=your-key
+
+# launch locally (serves http://127.0.0.1:7860)
 .\.venv-app\Scripts\python.exe -m app.app
+
+# or launch with a temporary public link (https://xxxx.gradio.live, up to 1 week;
+# the laptop and this terminal must stay on)
+.\.venv-app\Scripts\python.exe -c "from app.app import build; build().launch(share=True)"
 ```
 
 Run it as a module from the repo root (`-m app.app`), not `python app/app.py`, so the

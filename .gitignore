@@ -7,3 +7,6 @@
 # Python
 __pycache__/
 *.pyc
+
+# Gradio local cache (share-link tunnel files)
+.gradio/
