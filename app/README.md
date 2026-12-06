@@ -53,6 +53,22 @@ py -3.12 -m venv .venv-app
 .\.venv-app\Scripts\python.exe -c "from app.app import build; build().launch(share=True)"
 ```
 
+### Fixed public link with ngrok
+
+The free ngrok plan gives one fixed dev domain (`https://<name>.ngrok-free.dev`), so the
+link stays the same across restarts. The laptop must stay on while the app is used.
+
+```powershell
+# one-time setup
+winget install --id Ngrok.Ngrok -e
+ngrok config add-authtoken <your-token>     # from the ngrok dashboard; never commit it
+
+# every time (prints the public URL on the "Forwarding" line)
+powershell -ExecutionPolicy Bypass -File app\run_public.ps1
+```
+
+Visitors see an ngrok warning page on their first visit and click "Visit Site".
+
 Run it as a module from the repo root (`-m app.app`), not `python app/app.py`, so the
 package-relative imports resolve.
 
