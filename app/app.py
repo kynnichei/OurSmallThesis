@@ -94,42 +94,65 @@ def _run(drug1, drug2, answer):
 def build():
     with gr.Blocks(title="DDI Claim Verification") as demo:
         gr.Markdown(
-            "# Drug interaction claim checker\n"
-            "Choose two drugs, get an answer about how they interact, and see which of its claims "
-            "the DDI-2013 reference sentence supports."
+            "# Drug–Drug Interaction Claim Verification\n"
+            "Pick two drugs that interact in the DDI-2013 corpus. Gemini answers from the corpus "
+            "reference sentence (or paste your own answer), then the framework decomposes the answer "
+            "into atomic claims and checks each against that reference sentence."
         )
 
-        gr.Markdown("### 1. Choose two drugs")
+        with gr.Accordion("How to use this app (click to collapse)", open=True):
+            gr.Markdown(
+                "1. **Pick Drug 1**, then **Drug 2**. Only pairs that have a reference sentence in the "
+                "DDI-2013 corpus are offered. Type in the box to search.\n"
+                "2. **Get an answer to check.** Click *Generate answer with Gemini*, or paste any short "
+                "medical answer about the two drugs. Edit it freely.\n"
+                "3. Click **Verify**.\n"
+                "4. **Read the results from top to bottom:** the reference sentence (premise), the answer "
+                "split into single claims, a verdict for each claim, then the overall verdict and score.\n\n"
+                "**Verdicts:** ✅ *entailment* = the reference sentence supports the claim. "
+                "❌ *contradiction* = it says the opposite. ➖ *neutral* = it does not say either way.\n\n"
+                "**Overall verdict:** one contradicted claim makes the whole answer contradicted; otherwise "
+                "one unsupported claim makes it neutral. **FActScore** = share of claims that are supported.\n\n"
+                "*Tip: the checker works best on short, direct sentences that name both drugs. "
+                "If the Gemini button reports a missing API key, paste an answer instead.*"
+            )
+
         with gr.Row():
-            drug1 = gr.Dropdown(choices=drug_choices(), label="Drug 1", filterable=True)
-            drug2 = gr.Dropdown(choices=[], label="Drug 2 (choose Drug 1 first)",
-                                filterable=True, interactive=False)
+            drug1 = gr.Dropdown(choices=drug_choices(), label="Drug 1", filterable=True,
+                                info="Step 1. Start typing to search.")
+            drug2 = gr.Dropdown(choices=[], label="Drug 2 (pick Drug 1 first)",
+                                filterable=True, interactive=False,
+                                info="Step 2. Lists only drugs that interact with Drug 1 in the corpus.")
         drug1.change(_update_partners, inputs=drug1, outputs=drug2)
 
         gr.Markdown("### 2. Get an answer")
         answer = gr.Textbox(
-            label="Answer to check",
-            placeholder=("Click \"Ask Gemini and check\", or paste a few sentences about how the two drugs interact."
-                         if _GEMINI_READY else "Paste a few sentences about how the two drugs interact."),
-            lines=4,
+            label="Medical answer to verify",
+            placeholder="Generate with Gemini above, or paste a few sentences about the two drugs' interaction…",
+            lines=5,
+            info="Step 3. Mention both drugs by name in each sentence for best results.",
         )
         with gr.Row():
             if _GEMINI_READY:
                 ask_btn = gr.Button("Ask Gemini and check", variant="primary")
             check_btn = gr.Button("Check this text", variant="secondary" if _GEMINI_READY else "primary")
 
-        gr.Markdown("### 3. Result")
-        verdict = gr.Markdown(_EMPTY_RESULT)
-        premise_box = gr.Textbox(label="Reference sentence from DDI-2013 (premise)", interactive=False, lines=2)
-        claims = gr.Dataframe(
-            headers=["Atomic claim", "Subject", "Relation", "Object", "Result", "Confidence"],
-            value=[], interactive=False, wrap=True,
-        )
-        with gr.Accordion("How the result is decided", open=False):
-            gr.Markdown(_HOW_IT_WORKS)
+        status = gr.Markdown()
+        premise_box = gr.Textbox(label="Premise (gold DDI-2013 reference sentence)", interactive=False, lines=3,
+                                 info="The corpus sentence every claim is checked against.")
 
-        outputs = [verdict, premise_box, claims]
-        check_btn.click(_run, inputs=[drug1, drug2, answer], outputs=outputs)
+        gr.Markdown("### Decomposition into atomic claims (subject – relation – object)\n"
+                    "*Your answer split into single checkable statements.*")
+        svo = gr.Dataframe(headers=["Subject", "Relation", "Object"], interactive=False, wrap=True)
+
+        gr.Markdown("### Atomic factuality (per claim)\n"
+                    "*Each claim's verdict. Confidence is how sure the model is of that verdict.*")
+        atoms = gr.Dataframe(headers=["Atomic claim", "Label", "Confidence"], interactive=False, wrap=True)
+
+        gr.Markdown("### Overall factuality\n"
+                    "*The whole answer's verdict and the share of supported claims.*")
+        summary = gr.Markdown()
+
         if _GEMINI_READY:
             ask_btn.click(_generate, inputs=[drug1, drug2], outputs=answer).success(
                 _run, inputs=[drug1, drug2, answer], outputs=outputs)
