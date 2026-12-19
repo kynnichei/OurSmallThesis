@@ -1,0 +1,2 @@
+model,val_macro_f1,val_accuracy,n_train,epochs_run,saved_at,lr,batch_size,weight_decay,warmup_frac,hidden_dropout
+atomic_pubmedbert,0.9427,0.9431,36799,4,2026-11-09 03:16:51,2.7636962256329587e-05,32,0.00015001740427119943,0.10871051461746972,0.14496687614388903
