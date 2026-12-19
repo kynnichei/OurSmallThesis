@@ -10,3 +10,18 @@ __pycache__/
 
 # Gradio local cache (share-link tunnel files)
 .gradio/
+
+
+
+# Large downloads (notebook 3 fetches BioWordVec itself)
+BioWordVec_*.bin
+
+# Gemini request counter (local only)
+.gemini_requests.json
+
+# Extracted from the zips in data/
+data/*.csv
+data/DDICorpus/
+
+# Tuning scratch checkpoints
+outputs/checkpoints/
