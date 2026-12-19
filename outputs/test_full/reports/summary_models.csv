@@ -1,0 +1,5 @@
+,val Macro-F1 (4a),"test Macro-F1 all, covered","test Macro-F1 normal, covered","test Macro-F1 mixed, covered","test Macro-F1 all, end-to-end","test Macro-F1 normal, end-to-end","test Macro-F1 mixed, end-to-end",FActScore
+Holistic BiLSTM,0.9440973148895301,0.8068,0.9209,0.3447,0.8119,0.9185,0.3447,
+Holistic PubMedBERT,0.9956988799744707,0.9021,0.9953,0.4668,0.9087,0.9958,0.4668,
+Atomic BiLSTM,0.875057629652785,0.7918,0.8097,0.6943,0.7628,0.7779,0.6943,0.3290451951257134
+Atomic PubMedBERT,0.9426692403806989,0.9299,0.9305,0.9178,0.896,0.8943,0.9178,0.293374980718803

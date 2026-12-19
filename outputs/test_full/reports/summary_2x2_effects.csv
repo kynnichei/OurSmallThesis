@@ -1,0 +1,13 @@
+half,comparison,Macro-F1 diff,McNemar p
+all,atomic - holistic (BiLSTM),-0.015000000000000013,0.3092
+all,atomic - holistic (PubMedBERT),0.027799999999999936,0.0001
+all,PubMedBERT - BiLSTM (holistic),0.09530000000000005,0.0
+all,PubMedBERT - BiLSTM (atomic),0.1381,0.0
+normal,atomic - holistic (BiLSTM),-0.11120000000000008,0.0
+normal,atomic - holistic (PubMedBERT),-0.06479999999999997,0.0
+normal,PubMedBERT - BiLSTM (holistic),0.07439999999999991,0.0
+normal,PubMedBERT - BiLSTM (atomic),0.12080000000000002,0.0
+mixed,atomic - holistic (BiLSTM),0.3496,0.0
+mixed,atomic - holistic (PubMedBERT),0.45099999999999996,0.0
+mixed,PubMedBERT - BiLSTM (holistic),0.12209999999999999,0.0
+mixed,PubMedBERT - BiLSTM (atomic),0.22349999999999992,0.0
