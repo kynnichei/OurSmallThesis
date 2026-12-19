@@ -1,0 +1,9 @@
+Model,scope,half,n,Accuracy,Macro-F1,MCC,F1_entailment,F1_contradiction,F1_neutral,majority_baseline_acc
+Holistic BiLSTM,covered,normal,1762,0.9228,0.9209,0.8845,0.8804,0.8971,0.9854,0.3513
+Holistic BiLSTM,all,normal,1899,0.9184,0.9185,0.8781,0.8808,0.8908,0.9841,0.3333
+Holistic PubMedBERT,covered,normal,1762,0.9955,0.9953,0.9932,0.9927,0.9933,1.0,0.3513
+Holistic PubMedBERT,all,normal,1899,0.9958,0.9958,0.9937,0.9937,0.9937,1.0,0.3333
+Atomic BiLSTM,covered,normal,1762,0.8144,0.8097,0.7317,0.7613,0.8268,0.841,0.3513
+Atomic BiLSTM,all,normal,1899,0.7557,0.7779,0.6602,0.6982,0.804,0.8314,0.3333
+Atomic PubMedBERT,covered,normal,1762,0.9325,0.9305,0.9012,0.9035,0.9486,0.9395,0.3513
+Atomic PubMedBERT,all,normal,1899,0.8652,0.8943,0.8134,0.8338,0.9198,0.9293,0.3333

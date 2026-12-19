@@ -1,0 +1,2 @@
+half,best model,Macro-F1,Accuracy,MCC,runner-up,lead (Macro-F1),McNemar p vs runner-up,majority baseline acc
+normal,Holistic PubMedBERT,0.9953,0.9955,0.9932,Atomic PubMedBERT,0.06479999999999997,0.0,0.3513
